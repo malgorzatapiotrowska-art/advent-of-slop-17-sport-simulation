@@ -1,32 +1,19 @@
-# My Advent of AI Slop entry
+# Yarra Slalom
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+Day 17 of Advent of AI Slop. Run a waterski slalom course on Melbourne’s Yarra River, home of the Moomba Masters.
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+Press **Space** to start the tow and again to stand when the meter reaches green. Hold **← / →** or **A / D** to edge across the wake, and release to centre. Touch players can use the on-screen controls. Clear the entrance gate, six alternating turn buoys, and the exit gate to shorten the rope. A missed buoy, missed gate, or fall ends the run.
 
-## Publishing
+The course uses the published slalom dimensions and the 58 km/h open men’s speed. The game starts at that speed cap and models lateral inertia, the tow handle’s arc, and the skier’s reach. Scoring uses whole buoys. Between passes the game skips the boat’s turnaround and presents the next approach in the same camera orientation.
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+## Sources
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+- [Moomba Masters](https://www.moombamasters.com.au/) for the Yarra River venue.
+- [IWWF Waterski Rules](https://waterskiqld.com/wp-content/uploads/2026/03/IWWF-World-Waterski-Rules-2026-FINAL.pdf), Rule 8, for course geometry and line lengths.
+- River, skier, boat, and wake are drawn procedurally in Canvas 2D.
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+## How it was made
 
-## More
+Built with OpenAI Codex (GPT-6) using the Advent of AI Slop template, TypeScript, and Canvas 2D. Total token usage was unavailable in the session.
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
-
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
-
-```sh
-pnpm install
-pnpm dev      # http://localhost:5173/
-pnpm build
-```
+Run `pnpm install` and `pnpm dev` locally. Use `pnpm build` for the production build.

@@ -1,22 +1,70 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>My Advent of AI Slop entry</title>
-    <meta name="description" content="Made for Advent of AI Slop, December 2026." />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="My Advent of AI Slop entry" />
-    <meta property="og:description" content="Made for Advent of AI Slop, December 2026." />
-    <meta property="og:url" content="%VITE_SITE_URL%/" />
-    <meta property="og:image" content="%VITE_SITE_URL%/preview.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script type="module" src="./src/badge.ts"></script>
-    <script type="module" src="./src/main.ts"></script>
-  </head>
-  <body>
-    <!-- day: the day of December this was made for, 1 to 24. name: the title of that day. -->
-    <advent-badge day="1" name="Living fishtank"></advent-badge>
-    <main id="app"></main>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111e1c">
+  <title>Yarra Slalom · Sport simulation</title>
+  <meta name="description" content="Get up on one ski, make the gates and run six buoys on the Yarra River. Every clean pass shortens the rope.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Yarra Slalom">
+  <meta property="og:description" content="Water ski the Moomba Masters course on Melbourne’s Yarra River.">
+  <meta property="og:url" content="%VITE_SITE_URL%/">
+  <meta property="og:image" content="%VITE_SITE_URL%/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="module" src="./src/badge.ts"></script>
+  <script type="module" src="./src/main.ts"></script>
+</head>
+<body>
+  <advent-badge day="17" name="Sport simulation"></advent-badge>
+  <main class="shell">
+    <header>
+      <p class="eyebrow"><span></span> Melbourne, Australia</p>
+      <h1>Yarra <em>Slalom</em></h1>
+      <p class="subtitle">Moomba Masters · Water ski simulator</p>
+    </header>
+    <div class="layout">
+      <section class="arena" aria-label="Slalom course">
+        <canvas aria-label="Overhead view of the skier, boat and slalom course"></canvas>
+        <div class="venue"><i></i> Yarra River</div>
+        <div class="course-scale">↑ UP COURSE</div>
+        <div class="prompt" id="prompt">
+          <p class="eyebrow" id="phase">Deep-water start</p>
+          <h2 id="message">Ready for the pull?</h2>
+          <p id="detail">Stay tucked as the boat takes up the line. Stand when the meter reaches the green.</p>
+          <button type="button" class="action" id="action">Start tow <span>↗</span></button>
+        </div>
+        <div class="lift" id="lift" hidden>
+          <label for="speed-meter">Stand in the green</label>
+          <div class="meter" id="speed-meter" role="meter" aria-label="Boat speed at start" aria-valuemin="0" aria-valuemax="100">
+            <div class="sweet"></div><i id="needle"></i>
+          </div>
+        </div>
+        <div class="cue" id="cue" aria-live="polite" hidden></div>
+      </section>
+      <aside class="scoreboard" aria-label="Scoreboard and controls">
+        <div class="panel">
+          <div class="panel-heading"><h2>Pass <span id="pass">01</span></h2><span id="off" class="tag">15 OFF</span></div>
+          <div class="rope"><strong id="rope">18.25</strong><small>m</small></div>
+          <div class="stat"><span>Boat speed</span><strong><span id="speed">0</span> km/h</strong></div>
+          <div class="stat"><span>Buoys</span><strong id="count">0 / 6</strong></div>
+          <div id="buoys" class="buoys" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></div>
+        </div>
+        <div class="panel">
+          <h2>On the water</h2>
+          <div class="control"><span>Start tow / stand</span><kbd>Space</kbd></div>
+          <div class="control"><span>Edge left / right</span><span><kbd>←</kbd> <kbd>→</kbd></span></div>
+          <p class="guide">Release to head back to centre. Clear both red gates and go outside all six orange buoys. Each clean pass shortens the line.</p>
+          <button type="button" id="reset" class="reset">↺ Restart session</button>
+        </div>
+      </aside>
+    </div>
+    <div class="touch" aria-label="Touch controls">
+      <button type="button" data-edge="-1" aria-label="Edge left">← Left</button>
+      <button type="button" id="touch-action">Tow / Stand</button>
+      <button type="button" data-edge="1" aria-label="Edge right">Right →</button>
+    </div>
+    <footer><span>Course runs at 58 km/h · Open men’s speed</span><a href="https://www.moombamasters.com.au/">Moomba Masters venue ↗</a></footer>
+  </main>
+</body>
 </html>
